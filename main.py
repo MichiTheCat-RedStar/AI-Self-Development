@@ -61,7 +61,7 @@ TOOLS.append(
 # Основной цикл
 while True:
     try:
-        response = ollama.chat(model=MODEL, messages=History, options={'num_thread': CPU, 'repeat_penalty': 1.0, 'keep_alive': 60}, tools=TOOLS)
+        response = ollama.chat(model=MODEL, messages=History, options={'num_thread': CPU, 'repeat_penalty': 1.0, 'keep_alive': 60, 'num_predict': 1024}, tools=TOOLS)
         answer = response['message']['content']
         if response.get('message', {}).get('tool_calls'):
             for tool_call in response['message']['tool_calls']:
@@ -76,7 +76,8 @@ while True:
                 tool_content = str(eval(f'{function_name}({arguments})'))
                 History.append({"role": "tool", "content": tool_content})
         os.system('cls' if os.name == 'nt' else 'clear')
-        print(History)
+        for i in History:
+            print(i)
     except Exception as e:
         History.append({'role': 'system', 'content': f'Ошибка: {e}'})
     else:
