@@ -1,0 +1,83 @@
+{
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_tools",
+        "description": "Получить названия файлов из папки './Tools'",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    },
+     {
+      "type": "function",
+      "function": {
+        "name": "write_tools",
+        "description": "Записать содержимое в файл в папке './Tools'",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Имя файла для записи, с учётом расширения"
+            },
+            "content": {
+              "type": "string",
+              "description": "Содержимое файла"
+            }
+          },
+          "required": ["name", "content"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_main",
+        "description": "Получить названия файлов из папки '.'",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    },
+  {
+      "type": "function",
+      "function": {
+        "name": "read_tool_file",
+        "description": "Прочитать содержимое файла из папки './Tools'",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Имя файла для чтения, с учётом расширения"
+            }
+          },
+          "required": ["name"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_main_file",
+        "description": "Прочитать содержимое файла из папки '.'",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Имя файла для чтения, с учётом расширения"
+            }
+          },
+          "required": ["name"]
+        }
+      }
+    }
+  ]
+}
